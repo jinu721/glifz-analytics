@@ -104,7 +104,7 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="rounded-[26px] bg-card p-7 shadow-[0_1px_0_rgba(0,0,0,0.04),0_24px_60px_-28px_rgba(17,17,16,0.25)] ring-1 ring-black/[0.04] sm:p-8">
+    <div className="rounded-[26px] bg-card p-7 ring-1 ring-line sm:p-8">
       {step === 'email' ? (
         <form onSubmit={sendCode} noValidate>
           <div className="mb-5 grid size-11 place-items-center rounded-2xl bg-[#EEF5FD] text-blue">
@@ -127,7 +127,7 @@ export default function LoginForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@glifz.com"
-            className="mt-2 h-12 w-full rounded-xl border border-line bg-[#FAFAF8] px-4 text-[15px] outline-none transition placeholder:text-ink-3 focus:border-blue focus:bg-white focus:ring-4 focus:ring-blue/10"
+            className="mt-2 h-12 w-full rounded-xl border border-line bg-white px-4 text-[15px] outline-none transition placeholder:text-ink-3 focus:border-blue focus:bg-white focus:ring-4 focus:ring-blue/10"
           />
           {error && <ErrorLine text={error} />}
           <button
@@ -164,7 +164,7 @@ export default function LoginForm() {
                 maxLength={6}
                 aria-label={`Digit ${i + 1}`}
                 disabled={busy}
-                className={`tnum h-14 w-full min-w-0 rounded-xl border bg-[#FAFAF8] text-center text-[24px] font-extrabold outline-none transition focus:border-blue focus:bg-white focus:ring-4 focus:ring-blue/10 disabled:opacity-60 ${
+                className={`tnum h-14 w-full min-w-0 rounded-xl border bg-white text-center text-[24px] font-extrabold outline-none transition focus:border-blue focus:bg-white focus:ring-4 focus:ring-blue/10 disabled:opacity-60 ${
                   d ? 'border-ink/25 bg-white' : 'border-line'
                 }`}
               />

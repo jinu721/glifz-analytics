@@ -67,7 +67,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Search
   return (
     <div className="min-h-dvh pb-16">
       <AutoRefresh seconds={60} />
-      <header className="sticky top-0 z-30 border-b border-black/[0.05] bg-bg/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-line bg-white/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5">
             <Image src="/glifz-mark-dark.png" alt="Glifz" width={512} height={263} className="h-6 w-auto" priority />
@@ -251,7 +251,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Search
                     <tr key={i} className="border-t border-line">
                       <td className="py-2.5 font-bold">{c.source}</td>
                       <td className="py-2.5">
-                        {c.medium ? <span className="rounded-full bg-bg px-2.5 py-0.5 text-[12px] font-bold">{c.medium}</span> : <span className="text-ink-3">—</span>}
+                        {c.medium ? <span className="rounded-full px-2.5 py-0.5 text-[12px] font-bold ring-1 ring-line">{c.medium}</span> : <span className="text-ink-3">—</span>}
                       </td>
                       <td className="py-2.5 text-ink-2">{c.campaign ?? '—'}</td>
                       <td className="py-2.5 text-right font-extrabold">{c.visitors.toLocaleString('en')}</td>
@@ -354,7 +354,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Search
               const spec = VITAL_SPEC[name];
               const s = v ? vitalStatus(name, v.p75) : null;
               return (
-                <div key={name} className="rounded-2xl bg-[#FAFAF8] p-4">
+                <div key={name} className="rounded-2xl p-4 ring-1 ring-line">
                   <div className="flex items-center justify-between">
                     <span className="text-[13px] font-extrabold">{name}</span>
                     {s && <Status s={s} />}
@@ -398,19 +398,19 @@ export default async function Dashboard({ searchParams }: { searchParams: Search
 
         <Card title="Search & SEO" icon={<MagnifyingGlass size={17} weight="bold" />} className="mt-3">
           <div className="mb-4 grid gap-3 md:grid-cols-[260px_1fr]">
-            <div className="rounded-2xl bg-[#FAFAF8] p-4">
+            <div className="rounded-2xl p-4 ring-1 ring-line">
               <div className="text-[11.5px] font-bold tracking-wide text-ink-3 uppercase">Organic search share</div>
               <div className="tnum mt-1.5 text-[30px] font-extrabold tracking-[-0.02em]">
                 {channelTotal ? fmtPct(organic / channelTotal) : '—'}
               </div>
               <div className="tnum text-[12.5px] text-ink-2">{organic.toLocaleString('en')} visitors from search engines</div>
             </div>
-            <div className="rounded-2xl bg-[#FAFAF8] p-4">
+            <div className="rounded-2xl p-4 ring-1 ring-line">
               <div className="mb-2 text-[11.5px] font-bold tracking-wide text-ink-3 uppercase">Search engines</div>
               {d.searchEngines.length ? (
                 <div className="flex flex-wrap gap-2">
                   {d.searchEngines.map((s) => (
-                    <span key={s.label} className="flex items-center gap-2 rounded-full bg-white py-1 pr-3 pl-1.5 text-[13px] font-bold ring-1 ring-line">
+                    <span key={s.label} className="flex items-center gap-2 rounded-full py-1 pr-3 pl-1.5 text-[13px] font-bold ring-1 ring-line">
                       <Source host={s.label} />
                       <span className="tnum text-ink-2">{s.value}</span>
                     </span>
@@ -462,7 +462,7 @@ function Kpi({ icon, label, value, delta, invert }: { icon: ReactNode; label: st
   const up = (delta ?? 0) > 0;
   const better = delta === null || delta === 0 ? null : invert ? !up : up;
   return (
-    <div className="rounded-[20px] bg-card p-4 ring-1 ring-black/[0.045] sm:p-5" style={{ animation: 'rise .45s cubic-bezier(.2,.7,.2,1) both' }}>
+    <div className="rounded-[20px] bg-white p-4 ring-1 ring-line sm:p-5" style={{ animation: 'rise .45s cubic-bezier(.2,.7,.2,1) both' }}>
       <div className="flex items-center gap-2 text-[12.5px] font-bold text-ink-2">
         <span className="text-ink-3">{icon}</span>
         {label}

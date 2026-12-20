@@ -91,7 +91,7 @@ export default function TrendChart({ data, hourly }: { data: Point[]; hourly: bo
               onClick={() => toggle(s.key)}
               aria-pressed={!hidden.has(s.key)}
               className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-[13px] font-bold transition ${
-                hidden.has(s.key) ? 'text-ink-3 line-through decoration-ink-3/60' : 'bg-bg text-ink'
+                hidden.has(s.key) ? 'text-ink-3 line-through decoration-ink-3/60' : 'text-ink ring-1 ring-line'
               }`}
             >
               <span className="h-[3px] w-3.5 rounded-full" style={{ background: hidden.has(s.key) ? '#c9c9c2' : s.color }} />
@@ -115,7 +115,7 @@ export default function TrendChart({ data, hourly }: { data: Point[]; hourly: bo
       {table ? (
         <div className="max-h-[280px] overflow-auto rounded-xl ring-1 ring-line">
           <table className="tnum w-full text-[13px]">
-            <thead className="sticky top-0 bg-[#FAFAF8] text-left text-[11.5px] font-bold tracking-wide text-ink-3 uppercase">
+            <thead className="sticky top-0 bg-white text-left text-[11.5px] font-bold tracking-wide text-ink-3 uppercase">
               <tr>
                 <th className="px-4 py-2.5">{hourly ? 'Hour' : 'Day'}</th>
                 <th className="px-4 py-2.5 text-right">Visitors</th>

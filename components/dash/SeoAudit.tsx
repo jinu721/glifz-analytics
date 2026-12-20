@@ -35,7 +35,7 @@ export default function SeoAudit({ site }: { site: string }) {
   return (
     <div>
       {!data ? (
-        <div className="flex flex-col items-start gap-4 rounded-2xl bg-[#FAFAF8] p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col items-start gap-4 rounded-2xl p-5 ring-1 ring-line sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="text-[14px] font-extrabold">On-page SEO audit</div>
             <p className="mt-1 max-w-[520px] text-[13px] leading-relaxed text-ink-2">
@@ -72,7 +72,7 @@ export default function SeoAudit({ site }: { site: string }) {
                     type="button"
                     onClick={() => setOpen(isOpen ? null : p.url)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-[#FAFAF8]"
+                    className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-[#F7F7F4]"
                   >
                     <Status s={p.issues.length === 0 ? 'good' : p.status !== 200 || p.noindex ? 'bad' : 'warn'} />
                     <span className="min-w-0 flex-1 truncate text-[13.5px] font-semibold">{path}</span>
@@ -83,7 +83,7 @@ export default function SeoAudit({ site }: { site: string }) {
                     <CaretDown size={14} weight="bold" className={`text-ink-3 transition ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {isOpen && (
-                    <div className="grid gap-3 bg-[#FAFAF8] px-4 py-4 text-[12.5px] sm:grid-cols-2">
+                    <div className="grid gap-3 border-t border-line px-4 py-4 text-[12.5px] sm:grid-cols-2">
                       <Field k="Title" v={p.title} n={p.title?.length} />
                       <Field k="Description" v={p.description} n={p.description?.length} />
                       <Field k="Canonical" v={p.canonical} />
@@ -93,7 +93,7 @@ export default function SeoAudit({ site }: { site: string }) {
                           <div className="mb-1.5 font-bold text-ink-3 uppercase">Issues</div>
                           <ul className="flex flex-wrap gap-1.5">
                             {p.issues.map((i) => (
-                              <li key={i} className="rounded-full bg-white px-2.5 py-1 font-semibold ring-1 ring-line">
+                              <li key={i} className="rounded-full px-2.5 py-1 font-semibold ring-1 ring-line">
                                 {i}
                               </li>
                             ))}
@@ -121,7 +121,7 @@ export default function SeoAudit({ site }: { site: string }) {
 
 function Stat({ label, value, suffix, status }: { label: string; value: string; suffix?: string; status?: 'good' | 'warn' | 'bad' }) {
   return (
-    <div className="rounded-2xl bg-[#FAFAF8] p-4">
+    <div className="rounded-2xl p-4 ring-1 ring-line">
       <div className="text-[11.5px] font-bold tracking-wide text-ink-3 uppercase">{label}</div>
       <div className="mt-1.5 flex items-center justify-between gap-2">
         <span className="tnum text-[22px] font-extrabold tracking-[-0.02em]">

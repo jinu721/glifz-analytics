@@ -15,7 +15,7 @@ export function Card({
 }) {
   return (
     <section
-      className={`min-w-0 rounded-[22px] bg-card p-5 shadow-[0_1px_0_rgba(0,0,0,0.03)] ring-1 ring-black/[0.045] sm:p-6 ${className}`}
+      className={`min-w-0 rounded-[22px] bg-white p-5 ring-1 ring-line sm:p-6 ${className}`}
     >
       <header className="mb-4 flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-[14.5px] font-extrabold tracking-[-0.01em]">
@@ -31,7 +31,7 @@ export function Card({
 
 export function Empty({ text = 'No data in this range yet.' }: { text?: string }) {
   return (
-    <div className="grid min-h-[120px] place-items-center rounded-2xl bg-[#FAFAF8] px-4 text-center text-[13px] text-ink-3">
+    <div className="grid min-h-[120px] place-items-center rounded-2xl border border-dashed border-line px-4 text-center text-[13px] text-ink-3">
       {text}
     </div>
   );
@@ -64,7 +64,7 @@ export function BarList({
       <ul className="space-y-1">
         {items.map((it) => (
           <li key={it.key} className="group relative">
-            <div className="relative flex h-9 items-center justify-between gap-3 overflow-hidden rounded-[10px] px-3 transition group-hover:bg-[#FAFAF8]">
+            <div className="relative flex h-9 items-center justify-between gap-3 overflow-hidden rounded-[10px] px-3 transition group-hover:bg-[#F7F7F4]">
               <span
                 className="absolute inset-y-0 left-0 rounded-[10px] transition-[width] duration-700"
                 style={{ width: `${Math.max(2, (it.value / max) * 100)}%`, background: tint }}
