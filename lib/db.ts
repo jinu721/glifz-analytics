@@ -14,6 +14,7 @@ export function db(): Sql {
       idle_timeout: 20,
       connect_timeout: 10,
       prepare: false,
+      onnotice: () => {},
       ssl: /localhost|127\.0\.0\.1|\/tmp/.test(url) ? false : 'require',
     });
   }

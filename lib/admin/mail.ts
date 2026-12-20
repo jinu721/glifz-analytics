@@ -41,5 +41,13 @@ export async function sendOtpEmail(to: string, code: string, meta: { ip: string;
       text: `Your Glifz Analytics sign-in code is ${code}. It expires in ${OTP_MINUTES} minutes. Requested from ${meta.place} (IP ${meta.ip}).`,
     }),
   });
-  if (!res.ok) throw new Error(`Resend responded ${res.status}`);
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '');
+    if (process.env.NODE_ENV !== 'production') {
+      console.warn(`[admin] Resend ${res.status}: ${detail}`);
+      console.info(`[admin] sign-in code for ${to}: ${code}`);
+      return;
+    }
+    throw new Error(`Resend responded ${res.status}: ${detail}`);
+  }
 }
