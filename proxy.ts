@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { COOKIE_NAME } from '@/lib/admin/config';
 import { readSession } from '@/lib/admin/token';
 
-const PUBLIC = ['/login', '/api/auth/otp', '/api/auth/verify', '/api/collect', '/robots.txt'];
+const PUBLIC = ['/login', '/api/auth/otp', '/api/auth/verify', '/api/collect', '/api/health', '/robots.txt'];
 
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
