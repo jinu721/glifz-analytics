@@ -4,8 +4,27 @@ export const dynamic = 'force-dynamic';
 
 const has = (k: string) => (process.env[k] ?? '').trim().length > 0;
 
+function describeUrl() {
+  try {
+    const u = new URL(process.env.DATABASE_URL ?? '');
+    const host = u.hostname;
+    return {
+      host: /\.pooler\.supabase\.com$/.test(host)
+        ? 'supabase-pooler'
+        : /^db\.[a-z0-9]+\.supabase\.co$/.test(host)
+          ? 'supabase-direct'
+          : 'other',
+      port: u.port || '5432',
+      placeholderPassword: /YOUR-PASSWORD|\[|\]/i.test(decodeURIComponent(u.password)),
+    };
+  } catch {
+    return { host: 'invalid-url', port: null, placeholderPassword: false };
+  }
+}
+
 export async function GET() {
   let database: 'ok' | 'not configured' | 'unreachable' = 'not configured';
+  let reason: string | null = null;
   if (has('DATABASE_URL')) {
     try {
       await Promise.race([
@@ -16,6 +35,8 @@ export async function GET() {
     } catch (err) {
       console.error('[health] database check failed', err);
       database = 'unreachable';
+      const e = err as { code?: string; message?: string };
+      reason = e.code ?? (e.message === 'timeout' ? 'timeout' : 'error');
     }
   }
   const body = {
@@ -31,6 +52,8 @@ export async function GET() {
       ADMIN_MAIL_FROM: has('ADMIN_MAIL_FROM'),
     },
     database,
+    reason,
+    databaseUrl: has('DATABASE_URL') ? describeUrl() : null,
   };
   const ok = database === 'ok' && body.config.ADMIN_SESSION_SECRET;
   return Response.json(body, { status: ok ? 200 : 503, headers: { 'Cache-Control': 'no-store' } });
