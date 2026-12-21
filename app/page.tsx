@@ -45,6 +45,7 @@ import Tabs from '@/components/dash/Tabs';
 import Heatmap from '@/components/dash/Heatmap';
 import SeoAudit from '@/components/dash/SeoAudit';
 import SignOut from '@/components/dash/SignOut';
+import ExportMenu from '@/components/dash/ExportMenu';
 import AutoRefresh from '@/components/dash/AutoRefresh';
 import { BarList, Card, Empty, Status, StatusIcon } from '@/components/dash/ui';
 
@@ -108,6 +109,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Search
                 </Link>
               ))}
             </nav>
+            <ExportMenu site={site.id} range={rangeKey} />
             <span className="hidden max-w-[180px] truncate text-[12.5px] font-semibold text-ink-3 md:block">{user.email}</span>
             <SignOut />
           </div>
