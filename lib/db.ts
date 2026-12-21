@@ -117,5 +117,16 @@ async function migrate() {
       reason text,
       ts timestamptz not null default now()
     );
+
+    do $$
+    declare t text;
+    begin
+      foreach t in array array['pageviews','vitals','admin_otps','admin_sessions','admin_attempts','admin_logins'] loop
+        execute format('alter table %I enable row level security', t);
+        if exists (select 1 from pg_roles where rolname = 'anon') then
+          execute format('revoke all on %I from anon, authenticated', t);
+        end if;
+      end loop;
+    end $$;
   `);
 }
