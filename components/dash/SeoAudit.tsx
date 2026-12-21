@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import { ArrowClockwise, CaretDown, CircleNotch, MagnifyingGlass } from '@phosphor-icons/react';
-import type { AuditPage } from '@/app/api/seo-audit/route';
+import type { AuditResult } from '@/lib/seo';
 import { Status } from '@/components/dash/ui';
 
-type Result = { origin: string; robotsOk: boolean; sitemapOk: boolean; pages: AuditPage[]; checkedAt: string };
+type Result = AuditResult;
 
 export default function SeoAudit({ site }: { site: string }) {
   const [busy, setBusy] = useState(false);
