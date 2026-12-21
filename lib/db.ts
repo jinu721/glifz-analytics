@@ -10,11 +10,17 @@ export function db(): Sql {
     const url = process.env.DATABASE_URL;
     if (!url) throw new Error('DATABASE_URL is not set');
     globalDb.glifzSql = postgres(url, {
-      max: 5,
-      idle_timeout: 20,
+      max: 4,
+      idle_timeout: 10,
       connect_timeout: 10,
       prepare: false,
       onnotice: () => {},
+      connection: {
+        application_name: 'glifz-analytics',
+        statement_timeout: 15000,
+        lock_timeout: 5000,
+        idle_in_transaction_session_timeout: 15000,
+      },
       ssl: /localhost|127\.0\.0\.1|\/tmp/.test(url) ? false : 'require',
     });
   }
@@ -31,8 +37,19 @@ export function ready(): Promise<void> {
   return globalDb.glifzSchema;
 }
 
+const SCHEMA_VERSION = 2;
+
 async function migrate() {
   const sql = db();
+  const [current] = await sql<{ ok: boolean }[]>`
+    select exists (
+      select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
+      where n.nspname = current_schema() and c.relname = 'schema_meta'
+    ) as ok`;
+  if (current.ok) {
+    const [row] = await sql<{ version: number }[]>`select max(version)::int as version from schema_meta`;
+    if ((row?.version ?? 0) >= SCHEMA_VERSION) return;
+  }
   await sql.unsafe(`
     create table if not exists pageviews (
       id bigserial primary key,
@@ -118,10 +135,15 @@ async function migrate() {
       ts timestamptz not null default now()
     );
 
+    create table if not exists schema_meta (
+      version int primary key,
+      applied_at timestamptz not null default now()
+    );
+
     do $$
     declare t text;
     begin
-      foreach t in array array['pageviews','vitals','admin_otps','admin_sessions','admin_attempts','admin_logins'] loop
+      foreach t in array array['pageviews','vitals','admin_otps','admin_sessions','admin_attempts','admin_logins','schema_meta'] loop
         execute format('alter table %I enable row level security', t);
         if exists (select 1 from pg_roles where rolname = 'anon') then
           execute format('revoke all on %I from anon, authenticated', t);
@@ -129,4 +151,5 @@ async function migrate() {
       end loop;
     end $$;
   `);
+  await sql`insert into schema_meta (version) values (${SCHEMA_VERSION}) on conflict do nothing`;
 }
